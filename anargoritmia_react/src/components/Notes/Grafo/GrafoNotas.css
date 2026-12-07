@@ -31,7 +31,7 @@
   transition: opacity 0.15s;
 }
 .grafo__arista--origen {
-  stroke: var(--brand);
+  stroke: var(--acc);
   stroke-width: 3;
   opacity: 0.95;
 }
@@ -59,18 +59,18 @@
   stroke-dasharray: 4 3;
 }
 .grafo__nodo.es-elegida .grafo__punto {
-  fill: var(--brand);
+  fill: var(--acc);
   stroke: var(--fg);
   stroke-width: 3;
 }
 .grafo__halo {
   fill: none;
-  stroke: var(--brand);
+  stroke: var(--acc);
   stroke-opacity: 0.45;
   stroke-width: 2;
 }
 .grafo__mia {
-  fill: var(--brand);
+  fill: var(--acc);
   stroke: var(--bg);
   stroke-width: 1.5;
 }

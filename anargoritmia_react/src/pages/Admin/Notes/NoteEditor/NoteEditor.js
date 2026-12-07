@@ -379,14 +379,14 @@ export function NoteEditor() {
             title="Guardar (Ctrl+S)"
             aria-keyshortcuts="Control+S"
           >
-            Guardar
+            {nota.es_borrador ? "Guardar borrador" : "Guardar"}
           </Boton>
           <Boton
             variante={nota.es_borrador ? "principal" : "secundario"}
             cargando={publicando}
             onClick={cambiarPublicacion}
           >
-            {nota.es_borrador ? "Publicar" : "Pasar a borrador"}
+            {nota.es_borrador ? "Publicar en el procomún" : "Pasar a borrador"}
           </Boton>
         </div>
       </div>

@@ -248,7 +248,7 @@ label.boton {
   background: rgba(0, 0, 0, 0.7);
 }
 .editor-portada__region--banda {
-  border: 2px solid var(--brand);
+  border: 2px solid var(--acc);
 }
 .editor-portada__region--banda span {
   top: 0;
@@ -312,7 +312,7 @@ label.boton {
 /* Mismas proporciones y acentos que el catálogo */
 .editor-portada__banda {
   aspect-ratio: 4 / 1;
-  border-bottom: 5px solid var(--brand);
+  border-bottom: 5px solid var(--acc);
   overflow: hidden;
 }
 .editor-portada__ficha {
@@ -325,7 +325,7 @@ label.boton {
   content: "";
   position: absolute;
   inset: 8px -8px -8px 8px;
-  background: var(--brand);
+  background: var(--fg);
 }
 .editor-portada__ficha img {
   position: relative;

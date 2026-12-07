@@ -130,7 +130,7 @@
   gap: 4px;
   min-height: var(--toque);
   padding: 12px 14px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control);
   border-radius: var(--radio);
   background: var(--bg);
   color: var(--fg);

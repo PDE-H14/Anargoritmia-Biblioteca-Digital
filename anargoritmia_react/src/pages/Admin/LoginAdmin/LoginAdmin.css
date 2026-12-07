@@ -17,6 +17,8 @@
   padding: 72px 64px 56px 64px;
   background: var(--inv);
   color: var(--inv-fg);
+  border-top: var(--inv-borde);
+  border-bottom: var(--inv-borde);
 }
 .acceso__logo {
   align-self: flex-start;

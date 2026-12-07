@@ -74,11 +74,12 @@
 }
 
 .boton--destructivo {
-  background: var(--brand);
-  color: var(--on-brand);
+  background: transparent;
+  color: var(--acc);
+  border-color: var(--acc);
 }
 .boton--destructivo:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--brand) 82%, var(--fg));
+  background: var(--danger-bg);
 }
 
 .boton--enlace,
@@ -125,7 +126,7 @@
   width: 100%;
   min-height: var(--toque);
   padding: 10px 12px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control);
   border-radius: var(--radio);
   background: var(--bg);
   color: var(--fg);

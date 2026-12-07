@@ -1,5 +1,5 @@
 /*
- * Tema de Anargoritmia (diseño F).
+ * Tema de Anargoritmia (diseño F, v2).
  * Único lugar del proyecto con colores literales: los componentes solo usan
  * estas variables. :root es el modo claro; [data-theme="oscuro"] lo redefine.
  * El atributo lo fija public/index.html antes del primer pintado.
@@ -15,8 +15,10 @@
   --sur: #f5f6f7;
   --line: #e3e5e8;
   --line-strong: #8b919c;
-  --acc: #c8102e; /* rojo como texto: eliminar, sello */
-  --brand: #c8102e; /* rojo como relleno: menú activo, CTA de portada */
+  --control: #8b919c; /* borde de controles interactivos */
+  --acc: #b30e29; /* rojo como texto y líneas: eliminar, sello */
+  --brand: #c8102e; /* rojo como relleno: solo el CTA de la portada */
+  --brand-hover: #980b22;
   --on-brand: #ffffff; /* texto sobre --brand */
   --pri-bg: #141210; /* botón principal, etiqueta «Publicada» */
   --pri-fg: #ffffff;
@@ -24,23 +26,23 @@
   --hdr-fg: #ffffff;
   --inv: #141210; /* franja de principios, panel de acceso */
   --inv-fg: #ffffff;
+  --inv-borde: none;
   --band: #ffffff; /* encabezado de página en la app */
   --band-fg: #141210;
   --band-soft: #3a3d45; /* subtítulo del encabezado */
-  --band-rule: #141210; /* filete de 6px bajo el encabezado */
-  --margin: #b4322b; /* línea de margen en lectura */
+  --band-borde-sup: none;
+  --band-borde-inf: 6px solid #141210; /* filete de 6px bajo el encabezado */
+  --margin: #b30e29; /* línea de margen en lectura */
   --danger-bg: #fff5f5;
-  --danger-line: #c8102e;
-  --logo-dot: #c8102e;
-  --lectura-codigo: #ffffff; /* fondo del código en la página de lectura */
-
-  --degradado: linear-gradient(120deg, #a0282c 0%, #5e171a 50%, #1a1213 100%);
+  --danger-line: #b30e29;
+  --logo-dot: #b30e29;
+  --lectura-codigo: #f0f1f3; /* fondo del código en la página de lectura */
 
   /* Pozos de código: siguen el modo (claros aquí, oscuros en [data-theme="oscuro"]) */
-  --code-bg: #f5f6f7;
+  --code-bg: #f0f1f3;
   --code-fg: #141210;
   --code-num: #5b616e;
-  --code-kw: #9a3412;
+  --code-kw: #b30e29;
 
   /* Avisos (diseño propio, coherente con el tema) */
   --ok: #1f6b3a;
@@ -67,31 +69,35 @@
 
   --bg: #141414;
   --fg: #f2f0ee;
-  --soft: #d6d3d1;
-  --mut: #a8a29e;
+  --soft: #d1cdc7;
+  --mut: #9c958e;
   --sur: #1e1e1e;
-  --line: #2e2e2e;
-  --line-strong: #78716c;
-  --acc: #f26d72;
-  --brand: #a0282c;
+  --line: #2a2a2a;
+  --line-strong: #454545;
+  --control: #6a6a6a;
+  --acc: #e61938;
+  --brand: #d31b33;
+  --brand-hover: #b51429;
   --on-brand: #ffffff;
   --pri-bg: #f2f0ee;
   --pri-fg: #141414;
   --hdr: #1e1e1e;
   --hdr-fg: #f2f0ee;
-  --inv: var(--degradado);
+  --inv: #1e1e1e;
   --inv-fg: #ffffff;
-  --band: var(--degradado);
-  --band-fg: #ffffff;
-  --band-soft: rgba(255, 255, 255, 0.88);
-  --band-rule: transparent;
-  --margin: #a0282c;
+  --inv-borde: 2px solid #454545;
+  --band: #1e1e1e;
+  --band-fg: #f2f0ee;
+  --band-soft: #d1cdc7;
+  --band-borde-sup: 2px solid #454545;
+  --band-borde-inf: 2px solid #454545;
+  --margin: #e61938;
   --danger-bg: #1b1414;
-  --danger-line: #a34a4e;
-  --logo-dot: #c8323a;
-  --lectura-codigo: #1e1e1e;
+  --danger-line: #e61938;
+  --logo-dot: #e61938;
+  --lectura-codigo: #0e0e0e;
 
-  --code-bg: #101010;
+  --code-bg: #0e0e0e;
   --code-fg: #f2f0ee;
   --code-num: #8a8580;
   --code-kw: #f2c14e;

@@ -356,10 +356,8 @@ function FilaCelda({ bloque, indice, numero, onCorregir, direccion, extraMargen 
           <>
             {lenguaje && <p className="lectura__dato">Lenguaje: {lenguaje}</p>}
             {version && <p className="lectura__dato">Intérprete: {version}</p>}
-            <BotonCopiar texto={contenido} />
           </>
         )}
-        {tipo === "animacion" && <BotonCopiar texto={contenido} />}
         {onCorregir && (
           <button type="button" className="lectura__corregir" onClick={onCorregir}>
             Señalar un error<span className="solo-lectores"> en la celda {indice + 1}</span>
@@ -424,7 +422,7 @@ function FilaCelda({ bloque, indice, numero, onCorregir, direccion, extraMargen 
                 <FiguraSvg svg={bloque.svg} titulo={titulo || `Figura ${numero}`} />
                 <details className="lectura__fuente">
                   <summary>Ver el código que la genera</summary>
-                  <CodigoNumerado contenido={contenido} lenguaje="javascript" />
+                  <PozoLectura contenido={contenido} lenguaje="javascript" />
                 </details>
               </>
             ) : tipo === "animacion" ? (
@@ -435,11 +433,11 @@ function FilaCelda({ bloque, indice, numero, onCorregir, direccion, extraMargen 
                 </p>
                 <details className="lectura__fuente">
                   <summary>Ver el código</summary>
-                  <CodigoNumerado contenido={contenido} lenguaje="javascript" />
+                  <PozoLectura contenido={contenido} lenguaje="javascript" />
                 </details>
               </>
             ) : (
-              <CodigoNumerado contenido={contenido} lenguaje={lenguaje} />
+              <PozoLectura contenido={contenido} lenguaje={lenguaje} />
             )}
           </figure>
         )}
@@ -478,6 +476,15 @@ function ListaRuta({ titulo, notas, numerada = false }) {
   );
 }
 
+function PozoLectura({ contenido, lenguaje }) {
+  return (
+    <div className="lectura__pozo">
+      <CodigoNumerado contenido={contenido} lenguaje={lenguaje} />
+      <BotonCopiar texto={contenido} />
+    </div>
+  );
+}
+
 function CodigoNumerado({ contenido, lenguaje }) {
   const expresion = expresionDe(lenguaje);
   return (
@@ -499,16 +506,16 @@ function BotonCopiar({ texto }) {
   const copiar = async () => {
     try {
       await navigator.clipboard.writeText(texto);
-      setEstado("Copiado");
+      setEstado("¡Copiado!");
     } catch {
       setEstado("No se pudo copiar");
     }
-    setTimeout(() => setEstado(null), 2500);
+    setTimeout(() => setEstado(null), 1800);
   };
   return (
     <>
       <button type="button" className="lectura__copiar" onClick={copiar}>
-        {estado || "Copiar código"}
+        {estado || "Copiar"}
       </button>
       <span className="solo-lectores" aria-live="polite">
         {estado}

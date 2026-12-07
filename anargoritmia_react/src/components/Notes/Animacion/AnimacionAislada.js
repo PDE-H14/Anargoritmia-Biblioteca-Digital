@@ -47,7 +47,7 @@ function coloresDelTema() {
     bg: leer("--sur", "#f5f6f7"),
     fg: leer("--fg", "#141210"),
     mut: leer("--mut", "#5b616e"),
-    acc: leer("--brand", "#c8102e"),
+    acc: leer("--acc", "#b30e29"),
     line: leer("--line-strong", "#8b919c"),
   };
 }
@@ -393,7 +393,7 @@ export function AnimacionAislada({ codigo, titulo = "Animación", onCapturar }) 
   );
 }
 
-const COLORES_PAPEL = { bg: "#ffffff", fg: "#141210", mut: "#5b616e", acc: "#c8102e", line: "#8b919c" };
+const COLORES_PAPEL = { bg: "#ffffff", fg: "#141210", mut: "#5b616e", acc: "#b30e29", line: "#8b919c" };
 
 // El SVG guardado usa las variables del marco (--fg, --acc...): al mostrarlo
 // se le agregan con los colores del tema actual

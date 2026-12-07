@@ -7,7 +7,7 @@
   margin: 0 !important;
   padding-bottom: 12px;
   border-bottom: 6px solid var(--fg);
-  font: 400 clamp(6rem, 24vw, 16rem) / 0.9 var(--f-cartel);
+  font: 900 clamp(6rem, 24vw, 16rem) / 0.9 var(--f-ui);
   color: var(--acc);
 }
 .error404__titulo {

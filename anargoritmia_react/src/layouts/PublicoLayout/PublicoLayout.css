@@ -61,7 +61,7 @@
   border-bottom-color: currentColor;
 }
 .publico__enlace.es-activo {
-  border-bottom-color: var(--logo-dot);
+  border-bottom-color: var(--acc);
 }
 .publico__tema {
   color: inherit;

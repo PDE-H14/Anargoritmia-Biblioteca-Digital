@@ -3,7 +3,7 @@ import "./EncabezadoPagina.css";
 
 /**
  * Encabezado de página de la app: título, subtítulo y acción principal.
- * Claro: fondo blanco con filete negro de 6 px. Oscuro: degradado.
+ * Claro: fondo blanco con filete negro de 6 px. Oscuro: superficie plana con filetes.
  */
 export function EncabezadoPagina({ titulo, subtitulo, acciones }) {
   return (

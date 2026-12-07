@@ -6,7 +6,7 @@
 }
 .novedades__titulo {
   margin: 0 0 16px;
-  font: 400 clamp(2.6rem, 6vw, 5rem) / 1 var(--f-cartel);
+  font: 900 clamp(2.4rem, 5.5vw, 4.4rem) / 1.05 var(--f-ui);
   text-transform: uppercase;
 }
 .novedades__intro {

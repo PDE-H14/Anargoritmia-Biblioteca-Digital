@@ -28,7 +28,7 @@
   align-items: flex-start;
   min-height: var(--toque);
   padding: 10px 12px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control);
   border-radius: var(--radio);
   cursor: pointer;
 }

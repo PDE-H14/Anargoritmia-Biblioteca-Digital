@@ -58,12 +58,12 @@
   padding: 0 36px;
   background: var(--brand);
   color: var(--on-brand);
-  font: 400 1.6rem/1 var(--f-cartel);
+  font: 700 1.3rem/1 var(--f-ui);
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
 .portada__cta:hover {
-  background: color-mix(in srgb, var(--brand) 85%, var(--fg));
+  background: var(--brand-hover);
 }
 .portada__secundaria {
   display: inline-flex;
@@ -93,6 +93,8 @@
 .portada__principios {
   background: var(--inv);
   color: var(--inv-fg);
+  border-top: var(--inv-borde);
+  border-bottom: var(--inv-borde);
 }
 .portada__principios ol {
   display: grid;
@@ -108,7 +110,7 @@
 }
 .portada__principios h2 {
   margin: 14px 0 10px !important;
-  font: 400 2.6rem/1 var(--f-cartel);
+  font: 900 2.2rem/1.05 var(--f-ui);
   text-transform: uppercase;
 }
 .portada__principios p {
@@ -125,7 +127,7 @@
 }
 .portada__seccion {
   margin: 0 0 40px !important;
-  font: 400 clamp(2.6rem, 6vw, 5.5rem) / 1 var(--f-cartel);
+  font: 900 clamp(2.6rem, 6vw, 5.5rem) / 1 var(--f-ui);
   text-transform: uppercase;
 }
 
@@ -276,7 +278,7 @@
 }
 .catalogo__subnombre {
   grid-area: nombre;
-  font: 400 clamp(1.4rem, 2.2vw, 1.9rem) / 1.05 var(--f-cartel);
+  font: 900 clamp(1.3rem, 2vw, 1.7rem) / 1.1 var(--f-ui);
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
@@ -322,14 +324,14 @@
   grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
   align-items: center;
   gap: 36px;
-  margin-bottom: 36px;
+  margin-bottom: 1.5rem;
   padding-bottom: 32px;
   border-bottom: 1px solid var(--line);
 }
 .ficha-categoria--sin-imagen {
   grid-template-columns: minmax(0, 1fr);
 }
-/* El bloque rojo asoma abajo y a la derecha de la imagen */
+/* El bloque en tinta asoma abajo y a la derecha de la imagen */
 .ficha-categoria__imagen {
   position: relative;
   margin: 0 12px 12px 0;
@@ -338,7 +340,7 @@
   content: "";
   position: absolute;
   inset: 12px -12px -12px 12px;
-  background: var(--brand);
+  background: var(--fg);
 }
 .ficha-categoria__imagen img {
   position: relative;
@@ -357,7 +359,7 @@
 }
 .ficha-categoria__nombre {
   margin: 0 0 12px !important;
-  font: 400 clamp(2.2rem, 4vw, 3.6rem) / 1 var(--f-cartel);
+  font: 900 clamp(2rem, 3.6vw, 3.2rem) / 1.05 var(--f-ui);
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
@@ -398,7 +400,7 @@
   }
   .ficha-categoria__imagen img {
     aspect-ratio: 4 / 1;
-    border-bottom: 8px solid var(--brand);
+    border-bottom: 8px solid var(--acc);
   }
   /* Nombre a la izquierda, número de notas a la derecha y la descripción debajo */
   .ficha-categoria__texto {
@@ -573,7 +575,7 @@
   cursor: default;
 }
 .paginacion__paso:disabled {
-  border-color: var(--line-strong);
+  border-color: var(--control);
   color: var(--mut);
   cursor: not-allowed;
 }
