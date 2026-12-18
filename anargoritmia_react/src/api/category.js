@@ -21,8 +21,10 @@ function toFormData(data) {
   return formData;
 }
 
-export function getCategoriesApi() {
-  return apiFetch("/api/categorias/");
+// La API deja la lista en caché del navegador un minuto; `fresca` la pide de
+// nuevo al servidor (la administración debe ver sus cambios al instante)
+export function getCategoriesApi({ fresca = false } = {}) {
+  return apiFetch("/api/categorias/", fresca ? { cache: "no-cache" } : {});
 }
 
 export function addCategoryApi(data, token) {

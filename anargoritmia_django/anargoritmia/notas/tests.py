@@ -1,3 +1,7 @@
+from io import StringIO
+
+from django.core.management import call_command
+
 from anargoritmia.pruebas_mongo import MongoAPITestCase
 from usuarios import repositorio
 from usuarios.repositorio import crear_usuario
@@ -287,6 +291,14 @@ class RedisenoNotasTests(MongoAPITestCase):
         self.assertNotIn("contenido", nota)
         self.assertEqual(nota["celdas"], {"total": 2, "publicas": 2, "tipos_publicos": ["texto", "codigo"]})
 
+    def test_respuestas_publicas_con_cache_de_un_minuto(self):
+        self.publicada()
+        self.assertEqual(self.client.get(URL)["Cache-Control"], "public, max-age=60")
+        self.assertEqual(self.client.get(f"{URL}grafo/")["Cache-Control"], "public, max-age=60")
+        self.assertEqual(self.client.get("/api/categorias/")["Cache-Control"], "public, max-age=60")
+        # Con los borradores propios la red no se guarda en caché pública
+        self.assertNotIn("public", self.client.get(f"{URL}grafo/?borradores=1").get("Cache-Control", ""))
+
     def test_mias_resume_celdas_y_correcciones(self):
         self.publicada()
         nota = self.client.get(f"{URL}mias/").data[0]
@@ -298,8 +310,11 @@ class RedisenoNotasTests(MongoAPITestCase):
     def test_nota_antigua_sin_resumen_se_completa(self):
         nota = self.publicada()
         self.db["Nota"].update_one({"id_documento": nota["id_documento"]}, {"$unset": {"celdas": ""}})
+        # La lectura ya no escribe en la base: lo completa el comando
+        self.assertEqual(self.client.get(f"{URL}mias/").data[0]["celdas"]["total"], 0)
+        self.assertNotIn("celdas", self.db["Nota"].find_one({"id_documento": nota["id_documento"]}))
+        call_command("completar_resumenes", stdout=StringIO())
         self.assertEqual(self.client.get(f"{URL}mias/").data[0]["celdas"]["total"], 3)
-        self.assertIn("celdas", self.db["Nota"].find_one({"id_documento": nota["id_documento"]}))
 
     def test_limite_del_listado(self):
         for i in range(3):

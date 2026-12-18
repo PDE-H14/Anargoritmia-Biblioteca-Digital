@@ -1,11 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { getAvisosApi } from "../../../api/avisos";
-import { MarkdownView } from "../../Notes";
 import { RUTA_NOVEDADES } from "../../../utils/constants";
 import { TIPOS_AVISO, avisosCerrados, cerrarAviso } from "../../../utils/avisos";
 import "./BandaAvisos.css";
+
+// Markdown y KaTeX se descargan solo si hay un aviso con texto: así no entran
+// en el paquete inicial de todas las páginas (OBS-09)
+const MarkdownView = lazy(() =>
+  import("../../Notes/MarkdownView/MarkdownView").then((m) => ({ default: m.MarkdownView }))
+);
 
 // Los avisos se piden una vez cada dos minutos, no en cada página
 const VIGENCIA_MS = 120_000;
@@ -63,7 +68,11 @@ export function BandaAvisos({ lugar }) {
         <p className="banda-avisos__tipo">{TIPOS_AVISO[aviso.tipo]}</p>
         <div className="banda-avisos__texto">
           <p className="banda-avisos__titulo">{aviso.titulo}</p>
-          {aviso.texto?.trim() && <MarkdownView className="banda-avisos__cuerpo">{aviso.texto}</MarkdownView>}
+          {aviso.texto?.trim() && (
+            <Suspense fallback={<p className="banda-avisos__cuerpo">{aviso.texto}</p>}>
+              <MarkdownView className="banda-avisos__cuerpo">{aviso.texto}</MarkdownView>
+            </Suspense>
+          )}
           <p className="banda-avisos__mas">
             <Link to={RUTA_NOVEDADES}>
               {otros.length ? `Ver ${otros.length === 1 ? "otro aviso" : `${otros.length} avisos más`} y las novedades` : "Ver todas las novedades"}

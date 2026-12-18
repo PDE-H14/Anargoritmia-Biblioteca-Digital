@@ -112,7 +112,9 @@ class CategoriaViewSet(viewsets.GenericViewSet):
     def list(self, request):
         categorias = list(self.coleccion.find({}, {"_id": 0}))
         serializer = self.get_serializer(categorias, many=True)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        respuesta = Response(serializer.data, status=status.HTTP_200_OK)
+        respuesta["Cache-Control"] = "public, max-age=60"  # como el catálogo (OBS-13)
+        return respuesta
 
     # GET /api/categorias/{id_categoria}/
     def retrieve(self, request, id_categoria=None):

@@ -40,16 +40,19 @@ class Lector(HttpUser):
         self.client.get("/api/categorias/", name="categorías")
         self.client.get("/api/avisos/?lugar=publico", name="avisos")
 
-    # TODO(human): elegir los pesos de cada tarea con @task(n).
+    @task(2)
     def catalogo(self):
         self.client.get("/api/notas/?limite=20", name="catálogo")
 
+    @task(3)
     def buscar(self):
         self.client.get(f"/api/notas/?q={random.choice(BUSQUEDAS)}", name="búsqueda")
 
+    @task(4)
     def leer_nota(self):
         if ids_notas:
             self.client.get(f"/api/notas/{random.choice(ids_notas)}/", name="leer nota")
 
+    @task(1)
     def red(self):
         self.client.get("/api/notas/grafo/", name="red")

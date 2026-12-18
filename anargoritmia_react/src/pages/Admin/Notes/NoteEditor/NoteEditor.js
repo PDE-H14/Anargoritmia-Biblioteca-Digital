@@ -53,6 +53,29 @@ const META_SERVIDOR = [
   "celdas",
 ];
 
+// Respaldo local del borrador (OBS-02): se escribe antes de cada guardado y se
+// borra cuando el servidor lo acepta. Si la sesión caduca o el servidor no
+// responde, lo escrito sigue en este navegador. La clave lleva el usuario para
+// que en una computadora compartida nadie vea el respaldo de otra persona.
+const claveRespaldo = (idUsuario, idNota) => `anargoritmia:borrador:${idUsuario}:${idNota}`;
+
+function leerRespaldo(clave) {
+  try {
+    return JSON.parse(localStorage.getItem(clave));
+  } catch {
+    return null;
+  }
+}
+
+function escribirRespaldo(clave, datos) {
+  try {
+    if (datos) localStorage.setItem(clave, JSON.stringify(datos));
+    else localStorage.removeItem(clave);
+  } catch {
+    // Almacenamiento lleno o bloqueado: el guardado en el servidor sigue igual
+  }
+}
+
 /**
  * Taller (diseño F): la nota es una lista de celdas de texto (Markdown +
  * KaTeX), código y animación, con datos de la nota a la derecha y barra de
@@ -65,6 +88,9 @@ export function NoteEditor() {
   const { hash } = useLocation();
   const { auth } = useAuth();
   const token = auth.token;
+  // Ref para que el respaldo use siempre el usuario actual sin recargar la nota
+  const idUsuarioRef = useRef(null);
+  idUsuarioRef.current = auth.me?.id;
 
   const [nota, setNota] = useState(null);
   const [bloques, setBloques] = useState([]);
@@ -79,6 +105,8 @@ export function NoteEditor() {
   const [titulosRuta, setTitulosRuta] = useState({});
   // Correcciones abiertas por celda, para marcarlas en su cabecera
   const [correccionesPorCelda, setCorreccionesPorCelda] = useState({});
+  // Respaldo local encontrado al abrir la nota (lo que no alcanzó a guardarse)
+  const [respaldo, setRespaldo] = useState(null);
 
   // Editores de cada celda (para mover el foco con Shift+Enter)
   const editores = useRef({});
@@ -101,6 +129,8 @@ export function NoteEditor() {
 
   const persistir = useCallback(async () => {
     const datos = { ...datosRef.current };
+    const clave = claveRespaldo(idUsuarioRef.current, idRef.current || NOTA_NUEVA);
+    escribirRespaldo(clave, datos);
     let respuesta;
     try {
       respuesta = idRef.current
@@ -110,6 +140,7 @@ export function NoteEditor() {
       if (error.status === 409) setConflicto(true);
       throw error;
     }
+    escribirRespaldo(clave, null);
     revisionRef.current = respuesta.revision;
 
     if (!idRef.current) {
@@ -150,6 +181,7 @@ export function NoteEditor() {
       setErrorPublicar(null);
       setConflicto(false);
       setCorreccionesPorCelda({});
+      setRespaldo(leerRespaldo(claveRespaldo(idUsuarioRef.current, id)));
       reiniciar();
 
       if (id === NOTA_NUEVA) {
@@ -256,6 +288,20 @@ export function NoteEditor() {
       [copia[i], copia[j]] = [copia[j], copia[i]];
       return copia;
     });
+  };
+
+  // Respaldo local: recuperarlo lo vuelve a poner en el editor y lo guarda;
+  // descartarlo lo borra de este navegador
+  const recuperarRespaldo = () => {
+    const { bloques: celdas, ...meta } = respaldo;
+    setNota((n) => ({ ...n, ...meta }));
+    setBloques(celdas || []);
+    setRespaldo(null);
+    marcarCambio();
+  };
+  const descartarRespaldo = () => {
+    escribirRespaldo(claveRespaldo(idUsuarioRef.current, idRef.current || NOTA_NUEVA), null);
+    setRespaldo(null);
   };
 
   const quitar = (idBloque) => editarBloques((lista) => lista.filter((b) => b.id !== idBloque));
@@ -391,6 +437,21 @@ export function NoteEditor() {
         </div>
       </div>
 
+      {respaldo && (
+        <div className="taller__error">
+          <Aviso tipo="advertencia" titulo="Hay cambios sin guardar de una sesión anterior">
+            <p>
+              Este navegador conserva una copia de lo que escribiste y no llegó al servidor (por ejemplo, porque la
+              sesión caducó). ¿Quieres recuperarla? Sustituye el contenido que ves ahora.
+            </p>
+            <Boton onClick={recuperarRespaldo}>Recuperar copia</Boton>{" "}
+            <Boton variante="secundario" onClick={descartarRespaldo}>
+              Descartar
+            </Boton>
+          </Aviso>
+        </div>
+      )}
+
       {conflicto ? (
         <div className="taller__error">
           <Aviso tipo="error" titulo="Esta nota cambió en otra pestaña o dispositivo">
@@ -406,7 +467,8 @@ export function NoteEditor() {
       ) : estado.fase === "error" && (
         <div className="taller__error">
           <Aviso tipo="advertencia" titulo="Los últimos cambios no se guardaron">
-            {estado.error} Se reintentará con tu siguiente edición.
+            {estado.error} Se reintentará con tu siguiente edición; mientras tanto, lo que escribiste queda
+            respaldado en este navegador.
           </Aviso>
         </div>
       )}

@@ -30,7 +30,7 @@ export function Categories() {
 
   const cargar = useCallback(() => {
     setError(null);
-    getCategoriesApi()
+    getCategoriesApi({ fresca: true })
       .then((lista) => setCategorias(lista || []))
       .catch((e) => setError(e.message));
   }, []);

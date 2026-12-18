@@ -1,6 +1,7 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { Routes, BrowserRouter, Route } from "react-router-dom";
 import routes from "./routes";
+import { Cargando } from "../components/UI";
 
 export function Navigation() {
   return (
@@ -15,7 +16,9 @@ export function Navigation() {
               path={route.path}
               element={
                 <Layout staffOnly={route.staffOnly}>
-                  <Component />
+                  <Suspense fallback={<Cargando />}>
+                    <Component />
+                  </Suspense>
                 </Layout>
               }
             />

@@ -68,8 +68,10 @@ Render gratuito no tiene una dirección IP fija, así que Atlas tiene que acepta
 | **Root Directory** | `anargoritmia_django` |
 | **Runtime** | `Python 3` |
 | **Build Command** | `pip install -r requirements.txt` |
-| **Start Command** | `gunicorn --chdir anargoritmia anargoritmia.wsgi:application --bind 0.0.0.0:$PORT` |
+| **Start Command** | `gunicorn --chdir anargoritmia anargoritmia.wsgi:application --bind 0.0.0.0:$PORT --worker-class gthread --threads 4` |
 | **Instance Type** | `Free` |
+
+Los cuatro hilos atienden varias peticiones a la vez en un solo proceso: mientras una espera a Atlas, las demás avanzan. Son hilos y no procesos porque los límites de peticiones viven en la memoria del proceso; con varios procesos, cada uno llevaría su propia cuenta.
 
 ### 2.2 Variables de entorno
 

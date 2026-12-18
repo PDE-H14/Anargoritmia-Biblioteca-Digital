@@ -91,3 +91,5 @@ Desktop.ini
 
 # Registros locales de pruebas manuales (no *.txt: requirements.txt debe versionarse)
 pruebas_*.txt
+# Reportes HTML de Locust (1.5 MB cada uno); los CSV sí se versionan
+anargoritmia_django/pruebas_carga/resultados/*.html

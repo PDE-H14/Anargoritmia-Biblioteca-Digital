@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Páginas públicas fijas. Las notas se agregarán cuando cada una tenga su propia descripción (OBS-07, segunda parte). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://anargoritmia-biblioteca-digital.pages.dev/</loc></url>
+  <url><loc>https://anargoritmia-biblioteca-digital.pages.dev/red</loc></url>
+  <url><loc>https://anargoritmia-biblioteca-digital.pages.dev/novedades</loc></url>
+</urlset>

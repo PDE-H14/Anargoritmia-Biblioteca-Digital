@@ -1,8 +1,8 @@
-import React, { lazy, Suspense } from "react";
+import { lazy } from "react";
 import routesAdmin from "./routes.admin";
 import routesClient from "./routes.client";
 import { Error404 } from "../pages";
-import { LoginAdmin, Registro } from "../pages/Admin";
+import { LoginAdmin, Registro } from "../pages/Admin/LoginAdmin";
 import { GuestLayout, LOGIN_PATH } from "../layouts";
 import { REGISTRO_PATH } from "../utils/constants";
 import { PublicoLayout } from "../layouts/PublicoLayout";
@@ -17,11 +17,7 @@ if (process.env.NODE_ENV === "development") {
   routesDesarrollo.push({
     path: "/dev/componentes",
     layout: SinLayout,
-    component: () => (
-      <Suspense fallback={null}>
-        <Galeria />
-      </Suspense>
-    ),
+    component: Galeria,
   });
 }
 

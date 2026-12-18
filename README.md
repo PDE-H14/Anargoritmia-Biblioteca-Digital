@@ -2,6 +2,8 @@
 
 > **Infraestructura web soberana y de acceso abierto para la centralización, procesamiento interactivo y liberación de la producción científica de la Licenciatura en Matemática Algorítmica (ESFM - IPN).**
 
+**Visita la biblioteca: [anargoritmia-biblioteca-digital.pages.dev](https://anargoritmia-biblioteca-digital.pages.dev)**
+
 [![Contenido: CC BY-SA 4.0](https://img.shields.io/badge/Contenido-CC%20BY--SA%204.0-yellow.svg)](https://creativecommons.org/licenses/by-sa/4.0/deed.es)
 [![Código: AGPL-3.0](https://img.shields.io/badge/C%C3%B3digo-AGPL--3.0-blue.svg)](LICENSE)
 [![Stack: Django + React + MongoDB](https://img.shields.io/badge/Stack-Django%20%7C%20React%20%7C%20MongoDB-006600.svg)](#-arquitectura-y-pila-tecnológica)
@@ -197,6 +199,7 @@ python manage.py test        # usa una base en memoria (mongomock), no toca Atla
 | `quitar_admin --alias …` | Le quita el rol a un admin; desde el panel, un admin no puede tocar a otro. |
 | `respaldar_mongo` | Copia toda la base a `respaldos/` (JSON extendido e índices). |
 | `migrar_portadas` | Lleva las portadas de categoría de archivos a la colección `Imagen`. |
+| `completar_resumenes` | Guarda el conteo de celdas de las notas antiguas que no lo tienen. Se corre una vez; el catálogo ya no lo calcula al leer. |
 
 ---
 

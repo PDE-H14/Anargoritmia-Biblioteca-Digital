@@ -1,10 +1,19 @@
 import React from "react";
 import { Navigate } from "react-router-dom";
 import { AdminLayout } from "../layouts";
-import { Avisos, HomeAdmin, UsersAdmin, Categories, Me, Moderacion } from "../pages/Admin";
-import { NoteEditor, MyNotes } from "../pages/Admin/Notes";
-import { Mapa } from "../pages/Client";
 import { RUTAS, RUTA_EDITAR_NOTA } from "../utils/constants";
+import { perezoso } from "./perezoso";
+
+// El taller y la administración se descargan solo al entrar (OBS-09)
+const HomeAdmin = perezoso(() => import("../pages/Admin/HomeAdmin"), "HomeAdmin");
+const MyNotes = perezoso(() => import("../pages/Admin/Notes/MyNotes/MyNotes"), "MyNotes");
+const NoteEditor = perezoso(() => import("../pages/Admin/Notes/NoteEditor/NoteEditor"), "NoteEditor");
+const Me = perezoso(() => import("../pages/Admin/Me/Me"), "Me");
+const UsersAdmin = perezoso(() => import("../pages/Admin/UsersAdmin/UsersAdmin"), "UsersAdmin");
+const Categories = perezoso(() => import("../pages/Admin/Categories/Categories"), "Categories");
+const Moderacion = perezoso(() => import("../pages/Admin/Moderacion/Moderacion"), "Moderacion");
+const Avisos = perezoso(() => import("../pages/Admin/Avisos/Avisos"), "Avisos");
+const Mapa = perezoso(() => import("../pages/Client/Mapa/Mapa"), "Mapa");
 
 const SinLayout = ({ children }) => children;
 const IrAlLab = () => <Navigate to={RUTAS.LAB} replace />;

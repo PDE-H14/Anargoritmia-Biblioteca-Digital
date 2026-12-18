@@ -24,6 +24,8 @@ MENSAJE_CONFLICTO = (
 PROYECCION_RESUMEN = {"_id": 0, "bloques": 0, "contenido": 0, "autor.correo": 0}
 LIMITE_LISTADO = 100
 LIMITE_LISTADO_MAX = 500
+# Catálogo, red y categorías cambian poco: el navegador los reutiliza un minuto (OBS-13)
+CACHE_PUBLICO = "public, max-age=60"
 
 
 def ahora():
@@ -118,22 +120,14 @@ def leer_limite(request):
     return max(1, min(limite, LIMITE_LISTADO_MAX))
 
 
-def completar_resumenes(coleccion, notas):
+def completar_resumenes(notas):
     """
-    Las notas guardadas antes del rediseño no tienen `celdas`: se calcula una
-    vez y se guarda, para que los siguientes listados ya no lo necesiten.
+    Las notas guardadas antes del rediseño no tienen `celdas`; el comando
+    `completar_resumenes` las calcula una vez. Mientras no se corra, el
+    listado las muestra vacías en lugar de escribir en la base al leer.
     """
-    faltantes = [n["id_documento"] for n in notas if "celdas" not in n]
-    if not faltantes:
-        return notas
-    calculados = {}
-    for nota in coleccion.find({"id_documento": {"$in": faltantes}}, {"id_documento": 1, "bloques": 1}):
-        resumen = resumen_celdas(nota.get("bloques", []))
-        calculados[nota["id_documento"]] = resumen
-        coleccion.update_one({"id_documento": nota["id_documento"]}, {"$set": {"celdas": resumen}})
     for nota in notas:
-        if "celdas" not in nota:
-            nota["celdas"] = calculados.get(nota["id_documento"], resumen_celdas([]))
+        nota.setdefault("celdas", resumen_celdas([]))
     return notas
 
 
@@ -211,10 +205,12 @@ class NotaViewSet(viewsets.GenericViewSet):
             .sort("fecha_publicacion", -1)
             .limit(leer_limite(request))
         )
-        completar_resumenes(self.coleccion, notas)
+        completar_resumenes(notas)
         for nota in notas:
             nota["celdas"] = resumen_publico(nota["celdas"])
-        return Response(NotaResumenSerializer(notas, many=True).data, status=status.HTTP_200_OK)
+        respuesta = Response(NotaResumenSerializer(notas, many=True).data, status=status.HTTP_200_OK)
+        respuesta["Cache-Control"] = CACHE_PUBLICO
+        return respuesta
 
     @action(detail=False, methods=['get'])
     def grafo(self, request):
@@ -236,7 +232,7 @@ class NotaViewSet(viewsets.GenericViewSet):
              "celdas": 1, "es_borrador": 1},
         ).limit(MAX_NOTAS_GRAFO))
         visibles = {n["id_documento"] for n in notas}
-        return Response({"notas": [
+        respuesta = Response({"notas": [
             {
                 "id_documento": n["id_documento"],
                 "titulo": n.get("titulo") or "Nota sin título",
@@ -251,6 +247,9 @@ class NotaViewSet(viewsets.GenericViewSet):
             }
             for n in notas
         ]}, status=status.HTTP_200_OK)
+        if filtro.get("es_borrador") is False:  # con borradores propios la respuesta es privada
+            respuesta["Cache-Control"] = CACHE_PUBLICO
+        return respuesta
 
     @action(detail=False, methods=['get'])
     def mias(self, request):
@@ -263,7 +262,7 @@ class NotaViewSet(viewsets.GenericViewSet):
             self.coleccion.find({"autor.id_usuario": str(request.user.id)}, PROYECCION_RESUMEN)
             .sort("fecha_modificacion", -1)
         )
-        completar_resumenes(self.coleccion, notas)
+        completar_resumenes(notas)
         abiertas = contar_abiertas(n["id_documento"] for n in notas)
         for nota in notas:
             nota["correcciones_abiertas"] = abiertas.get(nota["id_documento"], 0)

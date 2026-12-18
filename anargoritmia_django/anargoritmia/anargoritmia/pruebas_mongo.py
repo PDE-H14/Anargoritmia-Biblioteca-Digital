@@ -18,6 +18,7 @@ MODULOS_CON_DB = [
     "notas.api.serializers",
     "notas.servicios",
     "notas.api.correcciones",
+    "notas.management.commands.completar_resumenes",
     "categorias.imagenes",
     "categorias.management.commands.migrar_portadas",
     "usuarios.repositorio",
