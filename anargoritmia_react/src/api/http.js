@@ -18,6 +18,7 @@ const NOMBRES_CAMPOS = {
   archivo: "Archivo",
   id_bloque: "Celda",
   tipo_error: "Tipo de error",
+  tipo_otro: "Tipo de error",
   fragmento: "Pasaje",
   revision: "Revisión",
 };

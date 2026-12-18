@@ -21,14 +21,15 @@ TIPOS_ERROR = {
     "replicacion": "No se puede replicar",
     "redaccion": "Redacción confusa o errata",
     "referencia": "Falta o es incorrecta una referencia",
+    "otro": "Otro",  # quien corrige dice cuál en `tipo_otro` (SUG-15)
 }
 
 # Qué errores tienen sentido en cada clase de celda
 ERRORES_POR_CELDA = {
-    "texto": ["matematico", "redaccion", "referencia"],
-    "codigo": ["codigo", "replicacion", "matematico", "redaccion"],
-    "animacion": ["codigo", "matematico", "redaccion"],
-    "ejercicio": ["matematico", "redaccion", "referencia"],
+    "texto": ["matematico", "redaccion", "referencia", "otro"],
+    "codigo": ["codigo", "replicacion", "matematico", "redaccion", "otro"],
+    "animacion": ["codigo", "matematico", "redaccion", "otro"],
+    "ejercicio": ["matematico", "redaccion", "referencia", "otro"],
 }
 
 ESTADOS = ("abierta", "atendida", "descartada")
@@ -64,6 +65,7 @@ class CorreccionSerializer(serializers.Serializer):
     id_bloque = serializers.CharField(max_length=64)
     tipo_bloque = serializers.CharField(read_only=True)
     tipo_error = serializers.ChoiceField(choices=list(TIPOS_ERROR))
+    tipo_otro = serializers.CharField(allow_blank=True, default="", max_length=60)
     fragmento = serializers.CharField(allow_blank=True, default="", max_length=300)
     descripcion = serializers.CharField(max_length=2000)
     autor = AutorCorreccionSerializer(read_only=True)
@@ -99,6 +101,12 @@ class CorreccionSerializer(serializers.Serializer):
             raise serializers.ValidationError(
                 {"tipo_error": f"En una celda de {bloque['tipo']} los errores posibles son: {nombres}."}
             )
+        # «Otro» necesita su nombre; con los demás tipos el campo no se guarda
+        tipo_otro = datos.pop("tipo_otro", "").strip()
+        if datos["tipo_error"] == "otro":
+            if not tipo_otro:
+                raise serializers.ValidationError({"tipo_otro": "Escribe qué tipo de error es."})
+            datos["tipo_otro"] = tipo_otro
         datos["tipo_bloque"] = bloque["tipo"]
         return datos
 

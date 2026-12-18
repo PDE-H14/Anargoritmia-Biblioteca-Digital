@@ -403,6 +403,21 @@ class CorreccionesTests(MongoAPITestCase):
         self.assertIn("tipo_error", r.data)
         self.assertEqual(self.proponer(id_bloque="c1", tipo_error="replicacion").status_code, 201)
 
+    def test_tipo_otro_exige_decir_cual(self):
+        for celda in ("t1", "c1"):  # «Otro» vale en cualquier clase de celda
+            r = self.proponer(id_bloque=celda, tipo_error="otro")
+            self.assertEqual(r.status_code, 400)
+            self.assertIn("tipo_otro", r.data)
+        r = self.proponer(tipo_error="otro", tipo_otro="  Notación inconsistente  ")
+        self.assertEqual(r.status_code, 201, r.data)
+        self.assertEqual(r.data["tipo_otro"], "Notación inconsistente")
+
+    def test_tipo_otro_solo_se_guarda_con_otro(self):
+        r = self.proponer(tipo_otro="no aplica")
+        self.assertEqual(r.status_code, 201, r.data)
+        guardada = self.db["Correccion"].find_one({"id_correccion": r.data["id_correccion"]})
+        self.assertNotIn("tipo_otro", guardada)
+
     def test_descripcion_minima(self):
         r = self.proponer(descripcion="esta mal")
         self.assertEqual(r.status_code, 400)

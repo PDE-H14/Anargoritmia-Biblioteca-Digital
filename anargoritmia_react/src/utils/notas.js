@@ -29,14 +29,19 @@ export const TIPOS_ERROR = {
   replicacion: "No se puede replicar",
   redaccion: "Redacción confusa o errata",
   referencia: "Falta o es incorrecta una referencia",
+  otro: "Otro",
 };
+
+/** Nombre del tipo de error de una corrección; con «Otro», el que escribió quien corrige. */
+export const nombreTipoError = ({ tipo_error, tipo_otro }) =>
+  tipo_error === "otro" && tipo_otro ? `Otro: ${tipo_otro}` : TIPOS_ERROR[tipo_error] || tipo_error;
 
 // Debe coincidir con ERRORES_POR_CELDA en notas/api/correcciones.py
 export const ERRORES_POR_CELDA = {
-  texto: ["matematico", "redaccion", "referencia"],
-  codigo: ["codigo", "replicacion", "matematico", "redaccion"],
-  animacion: ["codigo", "matematico", "redaccion"],
-  ejercicio: ["matematico", "redaccion", "referencia"],
+  texto: ["matematico", "redaccion", "referencia", "otro"],
+  codigo: ["codigo", "replicacion", "matematico", "redaccion", "otro"],
+  animacion: ["codigo", "matematico", "redaccion", "otro"],
+  ejercicio: ["matematico", "redaccion", "referencia", "otro"],
 };
 
 export const AYUDA_ERROR = {
@@ -45,6 +50,7 @@ export const AYUDA_ERROR = {
   replicacion: "Faltan dependencias, la versión o los pasos para reproducirlo.",
   redaccion: "Una errata, una ambigüedad o una explicación que se presta a confusión.",
   referencia: "Falta citar la fuente o la cita no corresponde.",
+  otro: "Un problema que no está en la lista: escribe cuál.",
 };
 
 export const MIN_DESCRIPCION = 20;

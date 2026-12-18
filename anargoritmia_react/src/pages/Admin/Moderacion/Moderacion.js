@@ -7,7 +7,7 @@ import { EncabezadoPagina } from "../../../components/App";
 import { Aviso, Boton, Cargando, DialogoConfirmacion, EstadoVacio } from "../../../components/UI";
 import { leerNota } from "../../../utils/constants";
 import { fechaCompleta, fechaRelativa } from "../../../utils/fechas";
-import { TIPOS_ERROR } from "../../../utils/notas";
+import { TIPOS_ERROR, nombreTipoError } from "../../../utils/notas";
 import "../../../components/Notes/Correcciones/Correcciones.css";
 import "./Moderacion.css";
 
@@ -150,7 +150,7 @@ export function Moderacion() {
 }
 
 function ItemModeracion({ correccion, token, onActualizada, onRetirar }) {
-  const { id_correccion, nota, celda, tipo_error, fragmento, descripcion, autor, estado, respuesta, fecha_creacion } =
+  const { id_correccion, nota, celda, fragmento, descripcion, autor, estado, respuesta, fecha_creacion } =
     correccion;
   const [respondiendo, setRespondiendo] = useState(null);
   const [texto, setTexto] = useState("");
@@ -194,7 +194,7 @@ function ItemModeracion({ correccion, token, onActualizada, onRetirar }) {
       </p>
       <p className="correccion__celda">{celdaTexto}</p>
       <p className="correccion__tipo">
-        <strong>{TIPOS_ERROR[tipo_error] || tipo_error}</strong>
+        <strong>{nombreTipoError(correccion)}</strong>
         {estado !== "abierta" && <span className="correccion__estado"> · {estado === "atendida" ? "Atendida" : "Descartada"}</span>}
         {estado === "abierta" && dias >= 7 && <span className="moderacion__vieja"> · {dias} días sin atender</span>}
       </p>

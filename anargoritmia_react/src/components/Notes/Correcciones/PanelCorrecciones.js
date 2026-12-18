@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { getCorreccionesApi, resolverCorreccionApi } from "../../../api/note";
 import { Aviso, Boton, Cargando } from "../../UI";
-import { TIPOS_ERROR } from "../../../utils/notas";
+import { nombreTipoError } from "../../../utils/notas";
 import { fechaCompleta, fechaRelativa } from "../../../utils/fechas";
 import { etiquetaCelda } from "./etiquetas";
 import "./Correcciones.css";
@@ -147,7 +147,7 @@ export function PanelCorrecciones({ idNota, token, bloques, onIrACelda, onConteo
 }
 
 function ItemCorreccion({ correccion, bloques, token, onIrACelda, onActualizada, resaltada = false }) {
-  const { id_correccion, id_bloque, tipo_error, fragmento, descripcion, autor, estado, respuesta, fecha_creacion } =
+  const { id_correccion, id_bloque, fragmento, descripcion, autor, estado, respuesta, fecha_creacion } =
     correccion;
   const [respondiendo, setRespondiendo] = useState(null); // "atendida" | "descartada"
   const [texto, setTexto] = useState("");
@@ -187,7 +187,7 @@ function ItemCorreccion({ correccion, bloques, token, onIrACelda, onActualizada,
         )}
       </p>
       <p className="correccion__tipo">
-        <strong>{TIPOS_ERROR[tipo_error] || tipo_error}</strong>
+        <strong>{nombreTipoError(correccion)}</strong>
         {estado !== "abierta" && <span className="correccion__estado"> · {ESTADOS[estado]}</span>}
       </p>
       {fragmento && <blockquote className="correccion__fragmento">{fragmento}</blockquote>}

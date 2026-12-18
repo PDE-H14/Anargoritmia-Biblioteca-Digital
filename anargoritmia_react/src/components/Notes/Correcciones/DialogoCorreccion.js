@@ -15,6 +15,7 @@ export function DialogoCorreccion({ abierto, nota, idBloqueInicial, token, onCer
   const celdas = nota?.bloques || [];
   const [idBloque, setIdBloque] = useState("");
   const [tipoError, setTipoError] = useState("");
+  const [tipoOtro, setTipoOtro] = useState("");
   const [fragmento, setFragmento] = useState("");
   const [descripcion, setDescripcion] = useState("");
   const [errores, setErrores] = useState({});
@@ -24,6 +25,7 @@ export function DialogoCorreccion({ abierto, nota, idBloqueInicial, token, onCer
     if (!abierto) return;
     setIdBloque(idBloqueInicial || celdas[0]?.id || "");
     setTipoError("");
+    setTipoOtro("");
     setFragmento("");
     setDescripcion("");
     setErrores({});
@@ -45,6 +47,7 @@ export function DialogoCorreccion({ abierto, nota, idBloqueInicial, token, onCer
     const encontrados = {};
     if (!celda) encontrados.id_bloque = "Elige la celda donde está el error.";
     if (!tipoError) encontrados.tipo_error = "Elige qué tipo de error es.";
+    if (tipoError === "otro" && !tipoOtro.trim()) encontrados.tipo_otro = "Escribe qué tipo de error es.";
     if (faltan > 0) encontrados.descripcion = `Explica el error con al menos ${MIN_DESCRIPCION} caracteres.`;
     setErrores(encontrados);
     if (Object.keys(encontrados).length) return;
@@ -53,14 +56,14 @@ export function DialogoCorreccion({ abierto, nota, idBloqueInicial, token, onCer
     try {
       const creada = await createCorreccionApi(
         nota.id_documento,
-        { id_bloque: idBloque, tipo_error: tipoError, fragmento, descripcion },
+        { id_bloque: idBloque, tipo_error: tipoError, tipo_otro: tipoOtro, fragmento, descripcion },
         token
       );
       onEnviada?.(creada);
     } catch (error) {
       const datos = error.data || {};
       const deCampo = {};
-      ["id_bloque", "tipo_error", "descripcion", "fragmento"].forEach((campo) => {
+      ["id_bloque", "tipo_error", "tipo_otro", "descripcion", "fragmento"].forEach((campo) => {
         if (datos[campo]) deCampo[campo] = [].concat(datos[campo]).join(" ");
       });
       setErrores(Object.keys(deCampo).length ? deCampo : { general: error.message });
@@ -129,6 +132,17 @@ export function DialogoCorreccion({ abierto, nota, idBloqueInicial, token, onCer
             </p>
           )}
         </fieldset>
+
+        {tipoError === "otro" && (
+          <Campo id="correccion-tipo-otro" etiqueta="¿Qué tipo de error?" error={errores.tipo_otro}>
+            <input
+              value={tipoOtro}
+              maxLength={60}
+              placeholder="Por ejemplo: notación inconsistente"
+              onChange={(e) => setTipoOtro(e.target.value)}
+            />
+          </Campo>
+        )}
 
         <Campo
           id="correccion-fragmento"

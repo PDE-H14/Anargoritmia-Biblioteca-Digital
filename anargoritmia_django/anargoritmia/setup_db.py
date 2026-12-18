@@ -187,7 +187,8 @@ esquema_correccion = {
             "id_documento": {"bsonType": "string", "description": "Nota corregida."},
             "id_bloque": {"bsonType": "string", "description": "Celda pública a la que se refiere."},
             "tipo_bloque": {"enum": ["texto", "codigo", "animacion", "ejercicio"]},
-            "tipo_error": {"enum": ["matematico", "codigo", "replicacion", "redaccion", "referencia"]},
+            "tipo_error": {"enum": ["matematico", "codigo", "replicacion", "redaccion", "referencia", "otro"]},
+            "tipo_otro": {"bsonType": "string", "maxLength": 60, "description": "Nombre del error cuando tipo_error es «otro»."},
             "fragmento": {"bsonType": "string", "description": "Cita opcional del pasaje exacto."},
             "descripcion": {"bsonType": "string", "minLength": 20, "maxLength": 2000},
             "autor": {
