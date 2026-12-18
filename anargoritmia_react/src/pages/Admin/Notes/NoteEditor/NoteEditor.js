@@ -9,6 +9,7 @@ import { Aviso, Boton, Cargando, DialogoConfirmacion, EtiquetaEstado, Icono } fr
 import { EstructuraNota, PanelCorrecciones, analizarEstructura, textosDeLaNota } from "../../../../components/Notes";
 import { NOTA_NUEVA, RUTAS, editarNota, leerNota } from "../../../../utils/constants";
 import { firmaAutor, firmaPropia } from "../../../../utils/notas";
+import { useTitulosRed } from "../../../../utils/mapa";
 import { useAutoguardado } from "./useAutoguardado";
 import { Celda, FilaNueva, TIPOS } from "./Celda";
 import { DatosNota } from "./DatosNota";
@@ -163,7 +164,11 @@ export function NoteEditor() {
   // Estructura de toda la nota para la vista en vivo: numeración y referencias
   // entre celdas como en la lectura (SUG-21). Diferida para no frenar la escritura.
   const bloquesDiferidos = useDeferredValue(bloques);
-  const estructura = useMemo(() => analizarEstructura(textosDeLaNota(bloquesDiferidos)), [bloquesDiferidos]);
+  const titulos = useTitulosRed();
+  const estructura = useMemo(
+    () => ({ ...analizarEstructura(textosDeLaNota(bloquesDiferidos)), titulos }),
+    [bloquesDiferidos, titulos]
+  );
 
   // --- Carga ---------------------------------------------------------------
   useEffect(() => {

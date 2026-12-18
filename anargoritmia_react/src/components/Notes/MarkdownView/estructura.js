@@ -150,7 +150,7 @@ const elemento = (hName, className, children, extra = {}) => ({
  * Complemento de remark que convierte las directivas en HTML con clases
  * propias. Opciones: { inicio, etiquetas, citas } (ver analizarEstructura).
  */
-export function remarkEstructura({ inicio = {}, etiquetas = new Map(), citas = new Map() } = {}) {
+export function remarkEstructura({ inicio = {}, etiquetas = new Map(), citas = new Map(), titulos = new Map() } = {}) {
   return (arbol, archivo) => {
     const fuente = String(archivo.value ?? "");
     const cuenta = Object.fromEntries(CONTADORES.map((c) => [c, inicio[c] || 0]));
@@ -178,7 +178,7 @@ export function remarkEstructura({ inicio = {}, etiquetas = new Map(), citas = n
         return [SKIP, indice + 1];
       }
       if (nodo.type === "containerDirective") return convertirCaja(nodo, cuenta, citas);
-      if (nodo.type === "link") return convertirReferencia(nodo, indice, padre, etiquetas);
+      if (nodo.type === "link") return convertirReferencia(nodo, indice, padre, etiquetas, titulos);
       if (nodo.type === "text" && padre && nodo.value.includes("[@")) return convertirCitas(nodo, indice, padre, citas);
       return undefined;
     });
@@ -271,11 +271,16 @@ function convertirBibliografia(nodo, contenido, titulo, citas) {
  * Texto que se muestra en un enlace vacío a otra nota o a otro sitio, como
  * [](/notas/abc123), [](/notas/abc123#valor-medio) o [](https://ejemplo.mx).
  * Sin texto, el enlace existe pero no se ve (SUG-21).
+ * `titulos`: Map de id de nota → título, con las notas publicadas de la red
+ * (puede llegar vacío mientras carga, o no tener una nota en borrador).
  */
-export function textoEnlaceVacio(url) {
+export function textoEnlaceVacio(url, titulos = new Map()) {
   if (url.startsWith("/notas/")) {
     const [nota, caja] = url.split("#");
-    return caja ? `«${decodeURIComponent(caja)}» en otra nota (${decodeURIComponent(nota)})` : `otra nota (${decodeURIComponent(nota)})`;
+    const id = nota.slice("/notas/".length);
+    const titulo = titulos.get(id);
+    const nombre = titulo ?? "otra nota";
+    return caja ? `«${decodeURIComponent(caja)}» en ${nombre}` : nombre;
   }
   try {
     return new URL(url).hostname; // ejemplo.mx
@@ -286,19 +291,19 @@ export function textoEnlaceVacio(url) {
 
 // Enlaces fuera de la nota: con texto si venían vacíos y, si apuntan a una
 // caja de otra nota, con el ancla que esa nota le da (caja-<id>)
-function convertirEnlaceExterno(nodo) {
+function convertirEnlaceExterno(nodo, titulos) {
   const original = nodo.url;
   const [ruta, ancla] = original.split("#");
   if (ruta.startsWith("/notas/") && ancla && !ancla.startsWith("caja-")) {
     nodo.url = `${ruta}#${anclaDe(decodeURIComponent(ancla))}`;
   }
-  if (nodo.children.length === 0) nodo.children = [texto(textoEnlaceVacio(original))];
+  if (nodo.children.length === 0) nodo.children = [texto(textoEnlaceVacio(original, titulos))];
   return SKIP;
 }
 
-function convertirReferencia(nodo, indice, padre, etiquetas) {
+function convertirReferencia(nodo, indice, padre, etiquetas, titulos) {
   if (!nodo.url) return undefined;
-  if (!nodo.url.startsWith("#")) return convertirEnlaceExterno(nodo);
+  if (!nodo.url.startsWith("#")) return convertirEnlaceExterno(nodo, titulos);
   const id = decodeURIComponent(nodo.url.slice(1));
   const etiqueta = etiquetas.get(id);
   const vacio = nodo.children.length === 0;

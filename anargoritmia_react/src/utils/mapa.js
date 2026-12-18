@@ -60,3 +60,12 @@ export function useDatosRed({ borradores = false, token } = {}) {
     return { cargando: false, error: null, notas: datos.notas, grupoDe, rutaDe };
   }, [datos, error]);
 }
+
+/**
+ * Títulos de las notas publicadas (id → título), tomados de la misma red que
+ * ya se pide para la red local: no hace una petición aparte. Vacío mientras carga.
+ */
+export function useTitulosRed() {
+  const { notas } = useDatosRed();
+  return useMemo(() => new Map((notas || []).map((n) => [n.id_documento, n.titulo])), [notas]);
+}

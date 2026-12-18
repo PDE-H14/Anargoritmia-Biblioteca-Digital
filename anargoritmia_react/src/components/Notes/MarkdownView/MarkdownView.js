@@ -35,7 +35,12 @@ export function MarkdownView({ children, className = "", clave }) {
   );
   const opciones = local
     ? { inicio: {}, etiquetas: local.etiquetas, citas: local.citas }
-    : { inicio: estructura.inicios.get(clave) || {}, etiquetas: estructura.etiquetas, citas: estructura.citas };
+    : {
+        inicio: estructura.inicios.get(clave) || {},
+        etiquetas: estructura.etiquetas,
+        citas: estructura.citas,
+        titulos: estructura.titulos,
+      };
 
   return (
     <div className={`markdown-view ${className}`}>

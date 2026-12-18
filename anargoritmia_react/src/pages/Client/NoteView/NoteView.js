@@ -21,6 +21,7 @@ import {
 import { Aviso, Boton, Cargando } from "../../../components/UI";
 import { LOGIN_PATH, editarNota, leerNota } from "../../../utils/constants";
 import { firmaAutor } from "../../../utils/notas";
+import { useTitulosRed } from "../../../utils/mapa";
 import "./NoteView.css";
 
 const TIPOS = { texto: "Texto", codigo: "Código", animacion: "Animación", ejercicio: "Ejercicio" };
@@ -122,7 +123,12 @@ export function NoteView() {
 
 function LecturaNota({ nota, auth, location, navigate, derivando, setDerivando, corrigiendo, setCorrigiendo }) {
   // Numeración, referencias cruzadas y bibliografía de toda la nota
-  const estructura = useMemo(() => analizarEstructura(textosDeLaNota(nota.bloques)), [nota.bloques]);
+  // y títulos de las notas publicadas para los enlaces vacíos a otra nota
+  const titulos = useTitulosRed();
+  const estructura = useMemo(
+    () => ({ ...analizarEstructura(textosDeLaNota(nota.bloques)), titulos }),
+    [nota.bloques, titulos]
+  );
   const articulo = useRef(null);
   const tieneSoluciones = nota.bloques.some((b) => b.tipo === "ejercicio" && b.solucion?.trim());
   const [conSoluciones, setConSoluciones] = useState(true);
