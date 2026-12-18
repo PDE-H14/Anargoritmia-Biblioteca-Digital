@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../hooks";
 import { Logo } from "../../components/UI";
 import { BandaAvisos, BotonTema } from "../../components/Common";
-import { LOGIN_PATH, RUTAS, RUTA_MAPA, RUTA_NOVEDADES } from "../../utils/constants";
+import { LOGIN_PATH, RUTAS, RUTA_MAPA, RUTA_NOVEDADES, RUTA_POLITICA_USO, RUTA_PRIVACIDAD } from "../../utils/constants";
 import "./PublicoLayout.css";
 
 /**
@@ -61,6 +61,8 @@ export function PublicoLayout({ children }) {
         </p>
         <div className="publico__pie-enlaces">
           <Link to={RUTA_NOVEDADES}>Novedades</Link>
+          <Link to={RUTA_PRIVACIDAD}>Aviso de privacidad</Link>
+          <Link to={RUTA_POLITICA_USO}>Política de uso</Link>
           <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noreferrer license">
             Leer la licencia<span className="solo-lectores"> (se abre en otra pestaña)</span>
           </a>

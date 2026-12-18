@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../../hooks";
 import { registroApi } from "../../../api/user";
 import { Aviso, Boton, Campo } from "../../../components/UI";
-import { LOGIN_PATH } from "../../../utils/constants";
+import { LOGIN_PATH, RUTA_POLITICA_USO, RUTA_PRIVACIDAD } from "../../../utils/constants";
 import { PantallaAcceso } from "./LoginAdmin";
 import "./LoginAdmin.css";
 
@@ -131,6 +131,19 @@ export function Registro() {
             {mostrar ? "Ocultar" : "Mostrar"}
           </button>
         </div>
+
+        {/* En otra pestaña, para no perder lo que ya se escribió en el formulario */}
+        <p className="acceso__nota">
+          Al crear tu cuenta aceptas la{" "}
+          <a href={RUTA_POLITICA_USO} target="_blank" rel="noreferrer">
+            Política de uso<span className="solo-lectores"> (se abre en otra pestaña)</span>
+          </a>{" "}
+          y reconoces haber leído el{" "}
+          <a href={RUTA_PRIVACIDAD} target="_blank" rel="noreferrer">
+            Aviso de privacidad<span className="solo-lectores"> (se abre en otra pestaña)</span>
+          </a>
+          .
+        </p>
 
         <Boton type="submit" variante="principal" bloque cargando={enviando}>
           Crear cuenta

@@ -1,0 +1,17 @@
+.legal {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 56px 24px 48px;
+  color: var(--fg);
+}
+.legal__titulo {
+  margin: 0 0 8px;
+  font: 900 clamp(2.4rem, 5.5vw, 4.4rem) / 1.05 var(--f-ui);
+  text-transform: uppercase;
+}
+.legal__fecha {
+  margin: 0 0 32px;
+  padding-bottom: 16px;
+  border-bottom: 3px solid var(--fg);
+  color: var(--soft);
+}

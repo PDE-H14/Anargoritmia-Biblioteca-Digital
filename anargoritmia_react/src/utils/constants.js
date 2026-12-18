@@ -26,5 +26,7 @@ export const RUTA_EDITAR_NOTA = "/lab/notas/:id";
 export const RUTA_LEER_NOTA = "/notas/:id";
 export const RUTA_MAPA = "/red";
 export const RUTA_NOVEDADES = "/novedades";
+export const RUTA_PRIVACIDAD = "/privacidad";
+export const RUTA_POLITICA_USO = "/politica-de-uso";
 export const editarNota = (id) => `/lab/notas/${id}`;
 export const leerNota = (id) => `/notas/${id}`;
