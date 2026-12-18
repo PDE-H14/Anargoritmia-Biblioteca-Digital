@@ -1,2 +1,2 @@
 export * from "./MarkdownView";
-export { analizarEstructura, CAJAS } from "./estructura";
+export { analizarEstructura, CAJAS, textosDeLaNota } from "./estructura";

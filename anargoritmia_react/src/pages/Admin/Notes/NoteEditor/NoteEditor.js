@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
@@ -6,7 +6,7 @@ import { useAuth } from "../../../../hooks";
 import { getNoteApi, createNoteApi, updateNoteApi } from "../../../../api/note";
 import { getCategoriesApi } from "../../../../api/category";
 import { Aviso, Boton, Cargando, DialogoConfirmacion, EtiquetaEstado, Icono } from "../../../../components/UI";
-import { PanelCorrecciones } from "../../../../components/Notes";
+import { EstructuraNota, PanelCorrecciones, analizarEstructura, textosDeLaNota } from "../../../../components/Notes";
 import { NOTA_NUEVA, RUTAS, editarNota, leerNota } from "../../../../utils/constants";
 import { firmaAutor, firmaPropia } from "../../../../utils/notas";
 import { useAutoguardado } from "./useAutoguardado";
@@ -159,6 +159,11 @@ export function NoteEditor() {
   }, [token, navigate]);
 
   const { estado, marcarCambio, guardarAhora, enCola, reiniciar } = useAutoguardado(persistir);
+
+  // Estructura de toda la nota para la vista en vivo: numeración y referencias
+  // entre celdas como en la lectura (SUG-21). Diferida para no frenar la escritura.
+  const bloquesDiferidos = useDeferredValue(bloques);
+  const estructura = useMemo(() => analizarEstructura(textosDeLaNota(bloquesDiferidos)), [bloquesDiferidos]);
 
   // --- Carga ---------------------------------------------------------------
   useEffect(() => {
@@ -482,6 +487,7 @@ export function NoteEditor() {
       )}
 
       <div className="taller__cuerpo">
+        <EstructuraNota.Provider value={estructura}>
         <section className="taller__celdas" aria-label="Celdas de la nota">
           {bloques.map((bloque, indice) => (
             <React.Fragment key={bloque.id}>
@@ -516,6 +522,7 @@ export function NoteEditor() {
             «Creación de notas».
           </p>
         </section>
+        </EstructuraNota.Provider>
 
         <DatosNota
           titulo={nota.titulo}

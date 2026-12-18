@@ -181,7 +181,9 @@ export function Celda({
           <div className="celda__vivo">
             <p className="celda__vivo-etiqueta">Vista en vivo</p>
             {contenido.trim() ? (
-              <MarkdownView className="celda__lectura">{contenido}</MarkdownView>
+              <MarkdownView className="celda__lectura" clave={`${id}:contenido`}>
+                {contenido}
+              </MarkdownView>
             ) : (
               <p className="celda__vivo-vacia">La vista aparece mientras escribes.</p>
             )}
@@ -260,6 +262,7 @@ export function Celda({
           <p className="celda__subtitulo">Enunciado</p>
           <MarkdownDividido
             id={id}
+            clave={`${id}:contenido`}
             valor={contenido}
             onCambio={(v) => cambiar({ contenido: v })}
             etiqueta={`Enunciado del ejercicio de la celda ${indice + 1}`}
@@ -285,6 +288,7 @@ export function Celda({
           <p className="celda__subtitulo">Solución</p>
           <MarkdownDividido
             id={`${id}-solucion`}
+            clave={`${id}:solucion`}
             valor={solucion}
             onCambio={(v) => cambiar({ solucion: v })}
             etiqueta={`Solución del ejercicio de la celda ${indice + 1}`}
@@ -375,7 +379,7 @@ export function Celda({
 }
 
 /** Fuente Markdown con su vista en vivo al lado (celdas de texto y ejercicios). */
-function MarkdownDividido({ valor, onCambio, etiqueta, placeholder, onSiguiente, registrar }) {
+function MarkdownDividido({ clave, valor, onCambio, etiqueta, placeholder, onSiguiente, registrar }) {
   return (
     <div className="celda__dividido">
       <PozoCodigo
@@ -390,7 +394,9 @@ function MarkdownDividido({ valor, onCambio, etiqueta, placeholder, onSiguiente,
       <div className="celda__vivo">
         <p className="celda__vivo-etiqueta">Vista en vivo</p>
         {valor.trim() ? (
-          <MarkdownView className="celda__lectura">{valor}</MarkdownView>
+          <MarkdownView className="celda__lectura" clave={clave}>
+            {valor}
+          </MarkdownView>
         ) : (
           <p className="celda__vivo-vacia">La vista aparece mientras escribes.</p>
         )}

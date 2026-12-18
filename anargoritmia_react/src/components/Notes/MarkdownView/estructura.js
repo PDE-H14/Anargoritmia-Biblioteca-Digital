@@ -82,6 +82,15 @@ const etiquetaPara = (caja, numero) => `${caja.nombre} ${numero}`;
  * - `etiquetas`: por identificador, el texto con que se cita («Teorema 3»);
  * - `citas`: por clave bibliográfica, su número.
  */
+// Textos con Markdown de la nota, en orden de lectura (para numerar en toda la nota).
+// Los usan la lectura y la vista en vivo del taller.
+export function textosDeLaNota(bloques) {
+  const campos = { texto: ["contenido"], ejercicio: ["contenido", "pista", "solucion"], codigo: ["notas"] };
+  return bloques.flatMap((b) =>
+    (campos[b.tipo] || []).filter((c) => b[c]?.trim()).map((c) => ({ clave: `${b.id}:${c}`, texto: b[c] }))
+  );
+}
+
 export function analizarEstructura(textos) {
   const cuenta = Object.fromEntries(CONTADORES.map((c) => [c, 0]));
   const inicios = new Map();
@@ -258,8 +267,38 @@ function convertirBibliografia(nodo, contenido, titulo, citas) {
   });
 }
 
+/**
+ * Texto que se muestra en un enlace vacío a otra nota o a otro sitio, como
+ * [](/notas/abc123), [](/notas/abc123#valor-medio) o [](https://ejemplo.mx).
+ * Sin texto, el enlace existe pero no se ve (SUG-21).
+ */
+export function textoEnlaceVacio(url) {
+  if (url.startsWith("/notas/")) {
+    const [nota, caja] = url.split("#");
+    return caja ? `«${decodeURIComponent(caja)}» en otra nota (${decodeURIComponent(nota)})` : `otra nota (${decodeURIComponent(nota)})`;
+  }
+  try {
+    return new URL(url).hostname; // ejemplo.mx
+  } catch {
+    return url; // dirección mal escrita: se muestra tal cual
+  }
+}
+
+// Enlaces fuera de la nota: con texto si venían vacíos y, si apuntan a una
+// caja de otra nota, con el ancla que esa nota le da (caja-<id>)
+function convertirEnlaceExterno(nodo) {
+  const original = nodo.url;
+  const [ruta, ancla] = original.split("#");
+  if (ruta.startsWith("/notas/") && ancla && !ancla.startsWith("caja-")) {
+    nodo.url = `${ruta}#${anclaDe(decodeURIComponent(ancla))}`;
+  }
+  if (nodo.children.length === 0) nodo.children = [texto(textoEnlaceVacio(original))];
+  return SKIP;
+}
+
 function convertirReferencia(nodo, indice, padre, etiquetas) {
-  if (!nodo.url?.startsWith("#")) return undefined;
+  if (!nodo.url) return undefined;
+  if (!nodo.url.startsWith("#")) return convertirEnlaceExterno(nodo);
   const id = decodeURIComponent(nodo.url.slice(1));
   const etiqueta = etiquetas.get(id);
   const vacio = nodo.children.length === 0;

@@ -14,6 +14,7 @@ import {
   MarkdownView,
   TextoEnLinea,
   analizarEstructura,
+  textosDeLaNota,
   expresionDe,
   resaltar,
 } from "../../../components/Notes";
@@ -26,14 +27,6 @@ const TIPOS = { texto: "Texto", codigo: "Código", animacion: "Animación", ejer
 
 // Una celda de animación con figura guardada se lee como imagen fija
 export const esFigura = (bloque) => bloque.tipo === "animacion" && bloque.figura && !!bloque.svg;
-
-// Textos con Markdown de la nota, en orden de lectura (para numerar en toda la nota)
-export function textosDeLaNota(bloques) {
-  const campos = { texto: ["contenido"], ejercicio: ["contenido", "pista", "solucion"], codigo: ["notas"] };
-  return bloques.flatMap((b) =>
-    (campos[b.tipo] || []).filter((c) => b[c]?.trim()).map((c) => ({ clave: `${b.id}:${c}`, texto: b[c] }))
-  );
-}
 
 // Título de una figura, ejercicio o algoritmo: con fórmulas y con punto final
 function TituloCelda({ titulo }) {
@@ -83,6 +76,14 @@ export function NoteView() {
       document.title = "Anargoritmia";
     };
   }, [id, auth]);
+
+  // Enlace con ancla (p. ej. a una caja desde otra nota): el navegador intenta
+  // saltar antes de que llegue el contenido, así que se salta al cargarlo
+  useEffect(() => {
+    if (nota && location.hash) {
+      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    }
+  }, [nota, location.hash]);
 
   if (error) {
     return (
